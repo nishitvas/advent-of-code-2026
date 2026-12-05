@@ -2,6 +2,8 @@ use clap::Parser;
 mod common;
 use common::solution::Part;
 
+mod day_01;
+
 #[derive(Parser)]
 struct Cli {
     /// Run solution for this day
@@ -30,6 +32,7 @@ fn main() {
     };
 
     match args.day {
+        1 => day_01::solve(part, args.demo),
         _ => println!("Unsolved for day {:?}", args.day),
     }
 }
